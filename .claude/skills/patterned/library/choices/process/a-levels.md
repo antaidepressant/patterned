@@ -11,7 +11,7 @@ version: 1
 
 # Attention levels
 
-1. Label each commit with its A-level, the level of human attention, as http://a-levels.antaidepressant.com/ defines: A0, A1, A2 or A3.
+1. Label each commit with its A-level, the level of human attention, as https://a-levels.antaidepressant.com/ defines: A0, A1, A2 or A3.
 2. Take the A-level from the human. You can infer an A-level from the work and propose it. The human must agree to it before you commit.
 3. Put the A-level as a Git trailer in the trailer block of the commit message, for example `A-Level: A1`. When the parts of a commit have different A-levels, use the highest number.
 
