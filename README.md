@@ -34,3 +34,23 @@ The development process uses items like this:
 The order is flexible: step 1 also works after the code is written, for example in a brownfield project. The only fixed rule is that humans review all items, to make sure that they are useful and well designed.
 
 By building applications from well-thought-out, contextualized, documented and reusable items (choices, patterns and layers), this experiment aims to bring back control to humans in the loop.
+
+## Directory structure
+
+Items are bundled with the cli crate, which shares a workspace with the formatting crate. `patterned sync` copies the skill, including the whole library and the examples, into the `.claude/skills/patterned/*` folder and synthetically builds one rules file per topic, `.claude/rules/patterned/$topic.md`.
+
+The content of those topic files consists of frontmatter metadata (such as [globs](https://code.claude.com/docs/en/memory#path-specific-rules) in the `paths` key) taken from the formatting crate's topic metadata, and a heading with the title and the id of each selected item, followed by its intro paragraph enumeration. The enumeration is slightly changed to contain markdown links to the item file in the skill folder (that an agent can choose to follow).
+
+In detail, the directory structure looks like this:
+
+1. `skills/patterned/examples-$ecosystem/*`
+2. `skills/patterned/library/choices/$topic/$name-$ecosystem.md`
+3. `skills/patterned/library/choices/$topic/$group/$name-$ecosystem.md`
+4. `skills/patterned/library/patterns/$name-$ecosystem.md`
+5. `skills/patterned/library/layers/$name-$ecosystem.md`
+
+The examples contain _testable_ examples. The `example` key of an item states their purpose: `testing` examples demonstrate that the item works, and `style-transfer` examples also serve as templates when an agent applies the item. They are grouped by ecosystem (e.g. `rust` or `any`) in order to facilitate workspace style dependency management (e.g. using `cargo`) which helps reduce compile times and disk usage.
+
+The library contains items structured by type (choice, pattern or layer). Choices are also structured by topic (e.g. `code-style`), and the name of any item is suffixed by its ecosystem, except for the ecosystem `any` (e.g. `writing-style/ste`). Topics are part of a managed vocabulary list in the formatting crate.
+
+Choices can also be _grouped_. A project selects at most one choice of a group.
