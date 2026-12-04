@@ -24,6 +24,18 @@ The levels:
 
 The hook checks only that the trailer exists and holds A0 to A3. A reviewer looks for an A-level that the human did not agree to. The hook skips a merge commit, because a merge commit takes the A-levels of the commits that it merges. A squash merge makes no merge commit, so its commit needs the trailer. A reviewer also checks the lines that resolve a conflict in a merge commit, because they have no A-level.
 
+To show the A-level of each line of a file, run the script below with the arguments of `git blame`. The script prints `-` for a line without an A-level: a line that is not committed, or a line of a commit without the trailer, for example a merge commit.
+
+```sh
+#!/bin/sh
+# Prints each line of a file with the A-level of the commit that last changed it.
+# Usage: a-level-blame [<git blame options>] [<rev>] [--] <file>
+git blame -ls --root "$@" | awk '
+  BEGIN { cmd = "git log --all --format=\"%H %(trailers:key=A-Level,valueonly,separator=%x2C)\""
+          while ((cmd | getline) > 0) level[$1] = $2 }
+  { sub(/^[^ ]+/, level[$1] != "" ? level[$1] : "-"); print }'
+```
+
 ## Rationale
 
 In each project, each commit states the attention of a human in its trailer, and the `commit-msg` hook rejects a commit without a valid trailer. A reviewer can thus give each change the attention that its level needs, and `git blame` shows the level of each line through its commit. A human needs much more time to write than to read, and an AI inverts this relation: hours of human attention for an artefact of minutes are a waste. The label also shows whether an artefact fits its context, because a critical abstraction needs more attention than a helper script.
