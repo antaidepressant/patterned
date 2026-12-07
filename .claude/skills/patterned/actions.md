@@ -44,14 +44,14 @@ Only in the patterned repository (its `Cargo.toml` has `name = "patterned"`). In
 
 1. Write the item in `library/choices/` or `library/patterns/` of this skill folder. It follows [items.md](items.md) and the file of its kind: [choices.md](choices.md) or [patterns.md](patterns.md). Make the texts general, so that they name no path and no term of the project. Done when each part of the format has a decided value or is left out on purpose.
 2. For a choice with a topic that the library does not have, tell the user that the `Topic` enum in `src/items/topic.rs` needs a variant with its globs and its intro.
-3. When the item has the key `example`, write its executable example as [examples.md](examples.md) describes. Done when `cargo clippy`, `cargo fmt --check` and `cargo test` pass in the workspace of the example.
+3. When the item has the key `example`, write its executable example as [examples.md](examples.md) describes. Done when `mise run examples/<ecosystem>` passes, for example `mise run examples/rust`.
 4. Go through the gate.
 5. After the user accepts, add the entry of the item to the index at the end of SKILL.md.
 6. Run `cargo build`: `build.rs` checks the format of each library item. Done when the build passes.
 
 ### Change a library item
 
-Change its file in `library/` of this skill folder, and go through the gate. [items.md](items.md) gives the version rule. Update its entry in the index at the end of SKILL.md. When the item has the key `example`, update the executable example, and run `cargo test` in it. Run `cargo build`. Done when the build and the tests pass.
+Change its file in `library/` of this skill folder, and go through the gate. [items.md](items.md) gives the version rule. Update its entry in the index at the end of SKILL.md. When the item has the key `example`, update the executable example, and run `mise run examples/<ecosystem>`. Run `cargo build`. Done when both pass.
 
 ### Delete a library item
 
@@ -72,7 +72,8 @@ Change its file in `library/` of this skill folder, and go through the gate. [it
    1. A part that the item does not define: use the choice of the project, or plain Rust when the project has no such choice.
    2. A part that only the executable example has: leave it out.
    3. A part of the item that the executable example does not use: keep it.
-6. For a pattern, put a REVIEW marker at the start of each part of the application that its `## Review` lists.
-7. Two selected items can contradict each other for the task. Then follow the rule of the project that decides the conflict, for example in `CLAUDE.md`. When the project has no such rule, tell the user, and name both rules. After the user decides, record the decision as a rule of the project. The library does not reconcile items.
+6. At each part of an executable example with `#[cfg(feature = "hint-<crate>")]` or `#[cfg_attr(feature = "hint-<crate>", …)]`, keep the part without its gate when the project uses the crate. Delete the part when the project does not use the crate. A library that offers the integration as a feature keeps the gate, as `feature = "<crate>"`.
+7. For a pattern, put a REVIEW marker at the start of each part of the application that its `## Review` lists.
+8. Two selected items can contradict each other for the task. Then follow the rule of the project that decides the conflict, for example in `CLAUDE.md`. When the project has no such rule, tell the user, and name both rules. After the user decides, record the decision as a rule of the project. The library does not reconcile items.
 
 Done when each selected item is read or ruled out for the task.

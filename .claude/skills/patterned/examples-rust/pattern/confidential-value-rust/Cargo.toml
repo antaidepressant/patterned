@@ -1,0 +1,22 @@
+[package]
+name = "confidential-value-rust"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"], optional = true }
+subtle = { version = "2", optional = true }
+zeroize = "1"
+
+[dev-dependencies]
+# HINT: only useful when serde is used
+serde_json = "1"
+
+[features]
+# HINT: adds `Deserialize` and the serializer of output types
+hint-serde = ["dep:serde"]
+# HINT: adds equality in constant time for a secret
+hint-subtle = ["dep:subtle"]
+
+[lints]
+workspace = true

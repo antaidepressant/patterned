@@ -55,6 +55,7 @@ The library, in one table for each kind. Each row holds the id of an item, linke
 
 | Id | Ecosystem | Description |
 |---|---|---|
+| [`confidential-value-rust`](library/patterns/confidential-value-rust.md) | rust | Wraps each confidential value of a Rust crate in `Confidential<T, C>`, which prints a placeholder with the classification `C` in place of the value, and zeroizes the value on drop. Choose it when a Rust crate holds secrets or personal data. |
 | [`config-static-rust`](library/patterns/config-static-rust.md) | rust | Holds the configuration of a Rust application in one `Config` of newtypes that a loader builds once at the start, and gives each subsystem its own `Config` with copies of its values. Choose it when a Rust application reads its configuration only at the start. |
 
 ### Layers
