@@ -1,0 +1,12 @@
+[tools]
+"github:taiki-e/cargo-hack" = "0.6"
+
+[tasks."examples/rust"]
+description = "Checks the format, clippy and the tests of each Rust example, for each combination of features"
+dir = ".claude/skills/patterned/examples-rust"
+output = "summary"
+run = [
+  "cargo fmt --all --check",
+  "cargo hack --workspace --feature-powerset clippy --all-targets -- -D warnings",
+  "cargo hack --workspace --feature-powerset test --quiet",
+]
