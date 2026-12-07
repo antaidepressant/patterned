@@ -42,6 +42,7 @@ The library, in one table for each kind. Each row holds the id of an item, linke
 | Topic | Id | Ecosystem | Description |
 |---|---|---|---|
 | code-style | [`associated-functions-rust`](library/choices/code-style/associated-functions-rust.md) | rust | Puts each Rust function into an impl of a type, so that a reviewer reads each function together with the state and the name of its type. |
+| code-style | [`compact-files-rust`](library/choices/code-style/compact-files-rust.md) | rust | Keeps each Rust file well below 500 lines, the tests included, so that a reviewer can read each file completely. |
 | code-style | [`declaration-order-rust`](library/choices/code-style/declaration-order-rust.md) | rust | Sorts the declarations of each Rust module by kind and then by name, so that each declaration has exactly one place. |
 | code-style | [`mod-files/self-named-rust`](library/choices/code-style/mod-files/self-named-rust.md) | rust | Puts each Rust module into `<name>.rs`, also when it has submodules, so that each file name is the name of its module. |
 | dependencies | [`dependency-declarations-rust`](library/choices/dependencies/dependency-declarations-rust.md) | rust | Declares each Rust dependency where it is used, with the lowest version that the code needs. CI builds against the committed `Cargo.lock`, so that `Cargo.toml` holds the minimums, and `Cargo.lock` holds the concrete versions. |
