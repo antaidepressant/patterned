@@ -1,6 +1,6 @@
 # Items
 
-An item is one Markdown file: a choice, a pattern or a layer. This file defines what all items share: the name, the frontmatter, the parts and the texts. [choices.md](choices.md), [patterns.md](patterns.md) and [layers.md](layers.md) define for each kind when to write it, its path and id, and give an example file. [examples.md](examples.md) defines the executable example of an item, and [checks.md](checks.md) lists the candidates for `checked-by`.
+An item is one Markdown file: a choice, a pattern or a layer. This file defines what all items share: the name, the frontmatter, the parts and the texts. [choices.md](choices.md), [patterns.md](patterns.md) and [layers.md](layers.md) define for each kind when to write it, and its path and id. The items of the library show whole item files. [examples.md](examples.md) defines the executable example of an item, and [checks.md](checks.md) lists the candidates for `checked-by`.
 
 ## Name
 

@@ -26,37 +26,3 @@ Use a topic folder that exists in the library. A new topic is a new folder.
 ### Group
 
 A group holds alternatives, and a project selects at most one choice from it. Use a group only when a project can select another choice instead, for example `mod-files/self-named-rust`: a project can put each module with submodules into a `mod.rs` file instead. A group with one choice is valid.
-
-## Example
-
-```markdown
----
-authors:
-  - Ada Lovelace
-checked-by:
-  - clippy::unwrap_used
-contexts: [cli]
-description: Replaces `unwrap()` with `expect()` outside tests, so that each panic states its reason. Choose it for an application whose panics reach users or logs.
-ecosystem: rust
-version: 1
----
-
-# Expect over unwrap
-
-1. Call `expect("<reason>")` in place of `unwrap()` outside tests.
-2. State in the reason why the value is always present.
-
-<!-- A comment is for humans only. Generated files do not contain it. -->
-
-## Rationale
-
-A panic message that states the broken assumption leads to the cause faster than a line number.
-
-## Setup
-
-Add `unwrap_used = "deny"` to `[lints.clippy]` in `Cargo.toml`, and `allow-unwrap-in-tests = true` to `clippy.toml`. Replace each `unwrap()` outside tests.
-
-## Teardown
-
-Delete `unwrap_used` from `[lints.clippy]` and `allow-unwrap-in-tests` from `clippy.toml`.
-```
