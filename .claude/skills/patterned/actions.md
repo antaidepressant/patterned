@@ -72,7 +72,7 @@ Change its file in `library/` of this skill folder, and go through the gate. [it
    1. A part that the item does not define: use the choice of the project, or plain Rust when the project has no such choice.
    2. A part that only the executable example has: leave it out.
    3. A part of the item that the executable example does not use: keep it.
-6. At each part of an executable example with `#[cfg(feature = "hint-<crate>")]` or `#[cfg_attr(feature = "hint-<crate>", …)]`, keep the part without its gate when the project uses the crate. Delete the part when the project does not use the crate. A library that offers the integration as a feature keeps the gate, as `feature = "<crate>"`.
+6. A `#[cfg(feature = "hint-<crate>")]` or `#[cfg_attr(feature = "hint-<crate>", …)]` only marks a part of an integration in an executable example. Never copy the gate into the application. When the project uses the crate that names the feature, keep the part, and add each other crate of the feature. When the project does not use that crate, delete the part. Keep a gate, as `feature = "<crate>"`, only in a crate that must build with and without the integration. An example is a shared domain crate for a server and a WebAssembly target.
 7. For a pattern, put a REVIEW marker at the start of each part of the application that its `## Review` lists.
 8. Two selected items can contradict each other for the task. Then follow the rule of the project that decides the conflict, for example in `CLAUDE.md`. When the project has no such rule, tell the user, and name both rules. After the user decides, record the decision as a rule of the project. The library does not reconcile items.
 

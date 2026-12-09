@@ -75,3 +75,4 @@ Each item file starts with a YAML frontmatter. Write the keys in alphabetical or
 2. State the target behavior. A ban is valid only as a hard guardrail, and then it comes together with the target behavior.
 3. Each link is an absolute URL, because the generator moves the texts to other folders.
 4. An HTML comment is for humans, and the generated files do not contain it.
+5. If code can show a specific assertion about an item, the validator test tests it. A comment in the test states the assertion, in place of a text in the rationale.
