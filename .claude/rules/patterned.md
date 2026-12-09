@@ -1,6 +1,6 @@
 # patterned
 
-This project records its conventions as patterned items. Such items make the code uniform in tools, style, filesystem layout and types, and uniform code is cheaper to review.
+This project records its conventions as patterned items. Such items make the code uniform in tools, style, filesystem layout and types, and uniform code is cheaper to review, in each project that applies the items. The design of an item also gives priority to the strengths of its ecosystem. For example, a Rust item prefers a check by the compiler to a check at run time.
 
 Human attention is strictly required for a careful design of items. The agent then applies such items, and an application of an item needs subsequently less review - or rather just the review of the parts of the application that hold actually relevant business logic.
 
