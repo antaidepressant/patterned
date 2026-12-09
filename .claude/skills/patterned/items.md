@@ -17,7 +17,6 @@ Each item file starts with a YAML frontmatter. Write the keys in alphabetical or
 | `authors` | optional | optional | optional |
 | `checked-by` | optional | optional | optional |
 | `contexts` | optional | optional | optional |
-| `depends-on-layer` | no | optional | optional |
 | `description` | mandatory | mandatory | mandatory |
 | `ecosystem` | mandatory | mandatory | mandatory |
 | `example` | optional | mandatory | mandatory |
@@ -26,15 +25,12 @@ Each item file starts with a YAML frontmatter. Write the keys in alphabetical or
 1. `authors`, a list of strings. Each string names one author in any form, the original author first. For a new item, take the first entry from `git config user.name`. For a change, add the current user at the end if the list does not hold that user.
 2. `checked-by`, a list of strings. The commands or lint names that fail on a violation, for example `cargo deny check bans`. An item that only review enforces has no `checked-by`. [checks.md](checks.md) lists the candidates.
 3. `contexts`, a list of strings. The domains where the item was initially applied to, as lowercase kebab-case keywords, for example `fintech`. Propose the domain of the current project, and let the user confirm it.
-4. `depends-on-layer`, a list of layer ids: the layers that the code of the item can use.
-   1. Layer: the code of the layer can use these layers, and no other layer. A layer without `depends-on-layer` uses no other layer.
-   2. Pattern: the code of an application of the pattern uses these layers. The key selects no layer.
-5. `description`, a string. One or two sentences: what the item does, then optionally when to choose it. Add the "when" only for a condition that an agent can check in the project, for example "Choose it when a Rust project has many tests, or slow or flaky ones." For an item that fits each project of its ecosystem, state the benefit instead: "…, so that <benefit>."
-6. `ecosystem`, one of `rust` or `any`. The technical context of the item: a language and its tools. Use `any` only when the item holds in each ecosystem, for example a style of writing.
-7. `example`, one of `testing` or `style-transfer`. Set it only when the item has an executable example, as [examples.md](examples.md) defines. The value states the purpose of the executable example:
+4. `description`, a string. One or two sentences: what the item does, then optionally when to choose it. Add the "when" only for a condition that an agent can check in the project, for example "Choose it when a Rust project has many tests, or slow or flaky ones." For an item that fits each project of its ecosystem, state the benefit instead: "…, so that <benefit>."
+5. `ecosystem`, one of `rust` or `any`. The technical context of the item: a language and its tools. Use `any` only when the item holds in each ecosystem, for example a style of writing.
+6. `example`, one of `testing` or `style-transfer`. Set it only when the item has an executable example, as [examples.md](examples.md) defines. The value states the purpose of the executable example:
    1. `testing`: the executable example shows that the item works, also with later releases of its tools, for example that each check of `checked-by` finds a violation.
    2. `style-transfer`: the executable example is also a template.
-8. `version`, a number. A new item starts at 1. A release of the crate raises the version by one for each item that changed since the last release, also for a change of the frontmatter only. Before the first release, each item stays at 1.
+7. `version`, a number. A new item starts at 1. A release of the crate raises the version by one for each item that changed since the last release, also for a change of the frontmatter only. Before the first release, each item stays at 1.
 
 ## Sectioning (ordered)
 
