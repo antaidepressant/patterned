@@ -52,11 +52,13 @@ module-item-order-groupings = [
   ["global_asm", ["global_asm"]],
   ["UPPER_SNAKE_CASE", ["static", "const"]],
   ["types", ["ty_alias", "enum", "struct", "union", "trait", "trait_alias"]],
-  ["impls", ["impl"]],
+  ["impls", ["impl", "test_binder_constraints"]],
   ["lower_snake_case", ["fn"]],
 ]
 module-items-ordered-within-groupings = ["modules", "use", "macros", "global_asm", "UPPER_SNAKE_CASE", "types", "lower_snake_case"]
 ```
+
+clippy 0.1.100 requires the kind `test_binder_constraints` in this list. An older clippy rejects it: delete it there.
 
 `rustfmt.toml`:
 
