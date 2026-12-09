@@ -19,7 +19,7 @@ Each item file starts with a YAML frontmatter. Write the keys in alphabetical or
 | `contexts` | optional | optional | optional |
 | `description` | mandatory | mandatory | mandatory |
 | `ecosystem` | mandatory | mandatory | mandatory |
-| `example` | optional | mandatory | mandatory |
+| `example` | optional | mandatory | optional |
 | `version` | mandatory | mandatory | mandatory |
 
 1. `authors`, a list of strings. Each string names one author in any form, the original author first. For a new item, take the first entry from `git config user.name`. For a change, add the current user at the end if the list does not hold that user.
@@ -39,7 +39,7 @@ Each item file starts with a YAML frontmatter. Write the keys in alphabetical or
 3. **Intro**, the first block after the title: a flat numbered list with the rules of the item, where each item of the list is one paragraph.
    1. Choice: each item of the list becomes one bullet of the rules in the topic file. A topic file shows the bullets of a choice in one section, under a heading with its title and its id. A bullet can thus refer to the title and to the bullets before it.
    2. Pattern: with `example: style-transfer`, the list holds only the rules that the executable example cannot show, for example a condition or a limit of scope.
-   3. Layer: the first item of the list names the place of the layer: a crate or a folder. The other items state what belongs in the layer.
+   3. Layer: the first item of the list names the place of the layer: a crate or a folder. The other items state the rules of the layer, also the rules for the rest of the application and for its checks.
 4. **Detail**, optional: all blocks after the intro, up to the first reserved section. For an item with `example: style-transfer`, the detail repeats no part of the executable example: no files and no code of an application.
    1. Choice: a choice without `checked-by` states what a reviewer looks for.
    2. Pattern or layer: without `example: style-transfer`, show the paths of the files that an application creates as a tree in a `text` code block. A layer does this only when its intro does not make its files clear.
@@ -57,7 +57,7 @@ Each item file starts with a YAML frontmatter. Write the keys in alphabetical or
 | `## Teardown` | optional | optional | optional |
 | `## Changelog` | optional | optional | optional |
 
-1. `## Invariant`: one statement that holds in each project that applies the item, for example "Only `crates/adapters` depends on a client crate."
+1. `## Invariant`: one statement that holds in each project that applies the item, for example "Each transport crate has exactly one direct dependent among the members of the workspace: its client crate."
 2. `## Review`: a numbered list of the parts of an application that need human judgment. When each part is mechanical, write "None.".
 3. `## Rationale`: the reason for the item. Its first sentence is the reviewability anchor: what a reviewer can rely on in each project that applies the item. When the item has `checked-by`, the anchor also states what the check enforces.
 4. `## Misapplications`: applications of the whole item in a context where it does not fit. Give each one in one or two sentences, with its reason and the item to use instead, if one exists. A wrong application of a single rule is no misapplication: make that rule more precise. Write the section only when a misapplication is likely, and neither the description nor the knowledge of the model prevents it.

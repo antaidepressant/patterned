@@ -1,6 +1,6 @@
 # Executable examples
 
-An executable example is a working application of one item. Write one for a choice only for a purpose of the key `example` that [items.md](items.md) defines. An executable example of a choice applies no other item, if possible.
+An executable example is a working application of one item. Write one for a choice or a layer only for a purpose of the key `example` that [items.md](items.md) defines. An executable example of a choice applies no other item, if possible.
 
 1. The executable example is `examples-<ecosystem>/<path>/` in this skill folder. For a choice, `<path>` is the path of the item file below `library/choices/`, without `.md`, for example `examples-rust/code-style/declaration-order-rust/`. For a pattern, `<path>` is `pattern/<id>`, and for a layer, `<path>` is `layer/<id>`, also when the intro of the layer names another place, for example `examples-rust/pattern/config-static-rust/`. The package name is the id, with `-` in place of each `/`. It is a member of the workspace `examples-rust/Cargo.toml`, and it takes `edition` and `publish` from the workspace.
 2. The executable example applies the item.

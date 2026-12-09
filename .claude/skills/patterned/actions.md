@@ -14,8 +14,8 @@ The project gets an item.
 
 ### Library item
 
-1. Add the id to the list of its kind in `patterned.toml`: `choices` or `patterns`. When the file or the list is missing, create it first, for example with `patterns = []`.
-2. When the item has a `## Setup`, show the setup text to the user. After the user agrees, do its actions.
+1. Add the id to the list of its kind in `patterned.toml`: `choices`, `patterns` or `layers`. When the file or the list is missing, create it first, for example with `patterns = []`.
+2. When the item has a `## Setup`, show the setup text to the user. After the user agrees, do its actions. Then put REVIEW markers as "Apply", step 7, describes.
 
 ### New item
 
@@ -42,7 +42,7 @@ Only in the patterned repository (its `Cargo.toml` has `name = "patterned"`). In
 
 ### Add a library item
 
-1. Write the item in `library/choices/` or `library/patterns/` of this skill folder. It follows [items.md](items.md) and the file of its kind: [choices.md](choices.md) or [patterns.md](patterns.md). Make the texts general, so that they name no path and no term of the project. Done when each part of the format has a decided value or is left out on purpose.
+1. Write the item in `library/choices/`, `library/patterns/` or `library/layers/` of this skill folder. It follows [items.md](items.md) and the file of its kind: [choices.md](choices.md), [patterns.md](patterns.md) or [layers.md](layers.md). Make the texts general, so that they name no path and no term of the project. Done when each part of the format has a decided value or is left out on purpose.
 2. For a choice with a topic that the library does not have, tell the user that the `Topic` enum in `src/items/topic.rs` needs a variant with its globs and its intro.
 3. When the item has the key `example`, write its executable example as [examples.md](examples.md) describes. Done when `mise run examples/<ecosystem>` passes, for example `mise run examples/rust`.
 4. Go through the gate.
@@ -73,7 +73,7 @@ Change its file in `library/` of this skill folder, and go through the gate. [it
    2. A part that only the executable example has: leave it out.
    3. A part of the item that the executable example does not use: keep it.
 6. A `#[cfg(feature = "hint-<crate>")]` or `#[cfg_attr(feature = "hint-<crate>", …)]` only marks a part of an integration in an executable example. Never copy the gate into the application. When the project uses the crate that names the feature, keep the part, and add each other crate of the feature. When the project does not use that crate, delete the part. Keep a gate, as `feature = "<crate>"`, only in a crate that must build with and without the integration. An example is a shared domain crate for a server and a WebAssembly target.
-7. For a pattern, put a REVIEW marker at the start of each part of the application that its `## Review` lists. A REVIEW marker is a comment `REVIEW <n>: <one-sentence summary>` in the comment syntax of the file, for example `// REVIEW 3: …` in Rust or `<!-- REVIEW 3: … -->` in Markdown. `<n>` is 1 plus the highest marker number in the project.
+7. For a pattern or a layer, put a REVIEW marker at the start of each part of the application that its `## Review` lists. A REVIEW marker is a comment `REVIEW <n>: <one-sentence summary>` in the comment syntax of the file, for example `// REVIEW 3: …` in Rust or `<!-- REVIEW 3: … -->` in Markdown. `<n>` is 1 plus the highest marker number in the project.
 8. Two selected items can contradict each other for the task. Then follow the rule of the project that decides the conflict, for example in `CLAUDE.md`. When the project has no such rule, tell the user, and name both rules. After the user decides, record the decision as a rule of the project. The library does not reconcile items.
 
 Done when each selected item is read or ruled out for the task.

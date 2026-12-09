@@ -5,11 +5,11 @@ description: Records the conventions of a project as patterned items, and select
 
 # patterned items
 
-An item is a convention in one Markdown file: a choice or a pattern. [items.md](items.md) defines the format of each item.
+An item is a convention in one Markdown file: a choice, a pattern or a layer. [items.md](items.md) defines the format of each item.
 
-1. *Library:* `library/choices/` and `library/patterns/` in this skill folder. The index at the end of this file lists both.
-2. *Selection:* `patterned.toml` at the root of the project, with one list for each kind, for example `choices = ["terse-docs-rust", "mod-files/self-named-rust"]` and `patterns = ["config-static-rust"]`. An item is selected when its id is in the list of its kind.
-3. *Paths:* the id of a choice leaves out the topic. The choice `mod-files/self-named-rust` of the topic `code-style` is `library/choices/code-style/mod-files/self-named-rust.md`. A pattern has no topic: the pattern `config-static-rust` is `library/patterns/config-static-rust.md`.
+1. *Library:* `library/choices/`, `library/patterns/` and `library/layers/` in this skill folder. The index at the end of this file lists each kind.
+2. *Selection:* `patterned.toml` at the root of the project, with one list for each kind, for example `choices = ["terse-docs-rust", "mod-files/self-named-rust"]`, `patterns = ["config-static-rust"]` and `layers = ["clients-rust"]`. An item is selected when its id is in the list of its kind.
+3. *Paths:* the id of a choice leaves out the topic. The choice `mod-files/self-named-rust` of the topic `code-style` is `library/choices/code-style/mod-files/self-named-rust.md`. A pattern or a layer has no topic: the pattern `config-static-rust` is `library/patterns/config-static-rust.md`, and the layer `clients-rust` is `library/layers/clients-rust.md`.
 
 ## Before a change
 
@@ -20,7 +20,7 @@ An item is a convention in one Markdown file: a choice or a pattern. [items.md](
 
 The user states a convention, or picks a candidate from the end-of-task list. Take one convention at a time through these steps.
 
-1. *Classify.* Decide the kind of the convention. A choice is a convention that a project can select, for example a tool or a rule of code style. A pattern defines types and a filesystem layout for a recurring problem. A layer is a part of the code with a fixed place in the dependency graph. For a layer, tell the user that patterned does not support layers yet (patterned ticket v1/06), and stop.
+1. *Classify.* Decide the kind of the convention. A choice is a convention that a project can select, for example a tool or a rule of code style. A pattern defines types and a filesystem layout for a recurring problem. A layer is a part of the code with a fixed place in the dependency graph.
 2. *Find.* Compare the convention with each index entry. Done when you know which item matches it, or that none does.
    1. The matching item is selected: tell the user, and stop.
    2. The matching item is not selected: propose it to the user. When the user accepts, add it as [actions.md](actions.md), "Create", describes.
@@ -62,4 +62,6 @@ The library, in one table for each kind. Each row holds the id of an item, linke
 
 ### Layers
 
-The library has no layer yet.
+| Id | Ecosystem | Description |
+|---|---|---|
+| [`clients-rust`](library/layers/clients-rust.md) | rust | Holds the clients of a Rust application in `crates/clients/`, with one crate for each transport, such as HTTP or TLS. Choose it when several parts of an application share one transport, or when a transport needs its own policy, for example its own roots. |
