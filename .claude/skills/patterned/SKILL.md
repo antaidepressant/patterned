@@ -65,3 +65,4 @@ The library, in one table for each kind. Each row holds the id of an item, linke
 | Id | Ecosystem | Description |
 |---|---|---|
 | [`clients-rust`](library/layers/clients-rust.md) | rust | Holds the clients of a Rust application in `crates/clients/`, with one crate for each transport, such as HTTP or TLS. Choose it when several parts of an application share one transport, or when a transport needs its own policy, for example its own roots. |
+| [`domains-rust`](library/layers/domains-rust.md) | rust | Holds the domain types and the formats of a Rust application at the bottom of its dependency graph, in the crate `domains` for the shared types and in a private module `domains` for the internal types of a crate. |
