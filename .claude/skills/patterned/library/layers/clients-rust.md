@@ -6,15 +6,15 @@ checked-by:
   - clippy::disallowed_methods
   - clippy::disallowed_types
 contexts: [fintech]
-description: Holds the clients of a Rust application in `crates/clients/`, with one crate for each transport, such as HTTP or TLS. Choose it when several parts of an application share one transport, or when a transport needs its own policy, for example its own roots.
+description: Holds the clients of a Rust application in `clients/`, with one crate for each transport, such as HTTP or TLS. Choose it when several parts of an application share one transport, or when a transport needs its own policy, for example its own roots.
 ecosystem: rust
 version: 1
 ---
 
 # Clients
 
-1. Put the code of the layer into the directory `crates/clients/`. The crate `clients` in this directory holds the code that two transports share, for example the trust. Create this crate only when a second transport needs the code. This crate holds no client and depends on no transport crate.
-2. Give each transport one client crate in a subdirectory, for example `crates/clients/http` with the name `clients-http`. Each client crate holds one client type. The client holds the policy of its transport, for example the trust, the TLS settings, the timeouts and the middleware. The rest of the application depends directly on each client crate that it uses.
+1. Put the code of the layer into the directory `clients/`. The crate `clients` in this directory holds the code that two transports share, for example the trust. Create this crate only when a second transport needs the code. This crate holds no client and depends on no transport crate.
+2. Give each transport one client crate in a subdirectory, for example `clients/http` with the name `clients-http`. Each client crate holds one client type. The client holds the policy of its transport, for example the trust, the TLS settings, the timeouts and the middleware. The rest of the application depends directly on each client crate that it uses.
 3. Limit the clients layer to the management of connectivity. Put no logic and no implementation of a specific API into the layer, for example no endpoint, no domain type and no credentials of an API.
 4. Hand out reference-counted instances of each client to the rest of the application. A crate of the application can opt out of shared infrastructure of a client on demand, for example a cache. It cannot opt out of the policy of the transport.
 5. Declare each transport crate only in its client crate, for example `reqwest` in `clients-http`. A crate that only _configures_ a transport, for example `rustls`, is not a transport crate. Re-export it, so that the rest of the application uses its types through the re-export. When the macros of a transport crate name their own crate, for example `sqlx`, the client crate also re-exports the root of the transport crate (`pub use sqlx::*;`). Each crate of the application that uses these macros then declares the client crate under the name of the transport crate, for example `sqlx = { package = "clients-postgres", … }`.
@@ -97,8 +97,8 @@ In each project, a reviewer finds the policy of each transport only in its clien
 
 ## Setup
 
-When the project is a single package, make it a workspace first, with the package as a member. Create one client crate in `crates/clients/` for each transport, and add each crate to `members` in the `Cargo.toml` of the workspace. Add the entries of both checks to `deny.toml` and to `clippy.toml` at the root of the workspace. Set `disallowed_methods = "deny"` and `disallowed_types = "deny"` in `[workspace.lints.clippy]` of the `Cargo.toml` of the workspace, and add `[lints] workspace = true` to each member. Add `cargo deny --all-features check bans` to the checks of the project, and run clippy for all features, so that both checks also find a dependency behind a feature.
+When the project is a single package, make it a workspace first, with the package as a member. Create one client crate in `clients/` for each transport, and add each crate to `members` in the `Cargo.toml` of the workspace. Add the entries of both checks to `deny.toml` and to `clippy.toml` at the root of the workspace. Set `disallowed_methods = "deny"` and `disallowed_types = "deny"` in `[workspace.lints.clippy]` of the `Cargo.toml` of the workspace, and add `[lints] workspace = true` to each member. Add `cargo deny --all-features check bans` to the checks of the project, and run clippy for all features, so that both checks also find a dependency behind a feature.
 
 ## Teardown
 
-Copy each client, with its policy and the code of `clients` that it uses, into each crate that uses the client. Delete the directory `crates/clients/` and the entries of its crates in `members`. Delete the entries of the transport crates from `deny.toml` and from `clippy.toml`, and delete the lint levels of `disallowed_methods` and `disallowed_types`. Delete `deny.toml` or `clippy.toml` when the file is empty. When `deny.toml` has no other entry, delete `cargo deny --all-features check bans` from the checks of the project.
+Copy each client, with its policy and the code of `clients` that it uses, into each crate that uses the client. Delete the directory `clients/` and the entries of its crates in `members`. Delete the entries of the transport crates from `deny.toml` and from `clippy.toml`, and delete the lint levels of `disallowed_methods` and `disallowed_types`. Delete `deny.toml` or `clippy.toml` when the file is empty. When `deny.toml` has no other entry, delete `cargo deny --all-features check bans` from the checks of the project.
