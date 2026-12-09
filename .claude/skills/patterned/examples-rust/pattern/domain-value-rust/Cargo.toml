@@ -14,7 +14,7 @@ serde_json = "1"
 static_assertions = "1"
 
 [features]
-# HINT: adds the serde adapter `Serde<F>`, the serde output of `View`, the `Serialize` of `euro::Raw` and the example API
+# HINT: adds the serde adapter `Serde<F>`, the serde output of `View` and the example API
 hint-serde = ["dep:serde", "dep:serde_with"]
 
 [lints]

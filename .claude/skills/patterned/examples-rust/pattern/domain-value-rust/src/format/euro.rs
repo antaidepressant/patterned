@@ -1,11 +1,12 @@
 mod decimal;
+mod print;
 mod truncated;
 mod whole_euros;
 
 use std::{convert::Infallible, fmt};
 
-pub use self::{decimal::Decimal, truncated::Truncated, whole_euros::WholeEuros};
-use super::{Canonical, Encode};
+pub use self::{decimal::Decimal, print::Print, truncated::Truncated, whole_euros::WholeEuros};
+use super::Encode;
 use crate::euro::Euro;
 
 // HINT: plain error enum; the error choice of the project replaces it
@@ -16,16 +17,9 @@ pub enum Error {
     Syntax,
 }
 
-#[cfg_attr(feature = "hint-serde", derive(serde::Serialize), serde(untagged))]
-pub enum Raw {
-    Number(i64),
-    Text(String),
-}
-
 #[derive(Clone, Copy, Debug)]
 pub enum RuntimeFormat {
-    Canonical(Canonical),
-    Decimal(Decimal),
+    Print(Print),
     // HINT: `RuntimeFormat` would lose precision through this variant
     Truncated(Truncated),
 }
@@ -40,34 +34,15 @@ impl fmt::Display for Error {
     }
 }
 
-impl fmt::Display for Raw {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Number(number) => write!(formatter, "{number}"),
-            Self::Text(text) => formatter.write_str(text),
-        }
-    }
-}
-
 impl Encode<Euro> for RuntimeFormat {
     type Error = Infallible;
-    type Raw<'a> = Raw;
+    type Raw<'a> = String;
 
-    fn encode(&self, value: &Euro) -> Result<Raw, Infallible> {
-        Ok(match self {
-            Self::Canonical(format) => {
-                let Ok(cents) = format.encode(value);
-                Raw::Number(*cents)
-            }
-            Self::Decimal(format) => {
-                let Ok(text) = format.encode(value);
-                Raw::Text(text)
-            }
-            Self::Truncated(format) => {
-                let Ok(euros) = format.encode(value);
-                Raw::Number(euros)
-            }
-        })
+    fn encode(&self, value: &Euro) -> Result<String, Infallible> {
+        match self {
+            Self::Print(format) => format.encode(value),
+            Self::Truncated(format) => format.encode(value),
+        }
     }
 }
 
