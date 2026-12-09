@@ -3,6 +3,7 @@ members = [
     "code-style/declaration-order-rust",
     "pattern/confidential-value-rust",
     "pattern/config-static-rust",
+    "pattern/domain-value-rust",
 ]
 resolver = "3"
 

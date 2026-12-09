@@ -1,0 +1,21 @@
+[package]
+name = "domain-value-rust"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"], optional = true }
+serde_with = { version = "3", optional = true }
+
+[dev-dependencies]
+# HINT: only the validator test of `hint-serde` uses it; an application has no such dependency
+serde_json = "1"
+# HINT: only the validator test uses it; an application has no such dependency
+static_assertions = "1"
+
+[features]
+# HINT: adds the serde adapter `Serde<F>`, the serde output of `View`, the `Serialize` of `euro::Raw` and the example API
+hint-serde = ["dep:serde", "dep:serde_with"]
+
+[lints]
+workspace = true
