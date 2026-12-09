@@ -5,8 +5,8 @@ mod serde {
         api::{Payment, PaymentRequest, PaymentResponse, PaymentResponseView},
         euro::Euro,
         format::{
-            Canonical, Encode, Serde, Viewable,
-            euro::{Decimal, RuntimeFormat, Truncated},
+            Encode, Serde, Viewable,
+            euro::{self, Decimal, RuntimeFormat, Truncated},
             iban::Print,
         },
         iban::Iban,
@@ -55,8 +55,8 @@ mod serde {
         );
 
         for (format, text) in [
-            (RuntimeFormat::Decimal(Decimal), "1250.50"),
-            (RuntimeFormat::Truncated(Truncated), "1250"),
+            (RuntimeFormat::Print(euro::Print), "1250.50 €"),
+            (RuntimeFormat::Truncated(Truncated), "1250 €"),
         ] {
             assert_eq!(payment.amount.view(format).to_string(), text);
         }
@@ -69,19 +69,15 @@ mod serde {
 
     #[test]
     fn format_writes_the_json_of_its_variant() {
-        let Ok(euro) = Euro::new(125_050);
-        let json = |format| serde_json::to_string(&euro.view(format)).unwrap();
+        let Ok(amount) = Euro::new(125_050);
+        let json = |format| serde_json::to_string(&amount.view(format)).unwrap();
         assert_eq!(
-            json(RuntimeFormat::Canonical(Canonical)),
-            serde_json::to_string(&euro.view(Canonical)).unwrap()
-        );
-        assert_eq!(
-            json(RuntimeFormat::Decimal(Decimal)),
-            serde_json::to_string(&euro.view(Decimal)).unwrap()
+            json(RuntimeFormat::Print(euro::Print)),
+            serde_json::to_string(&amount.view(euro::Print)).unwrap()
         );
         assert_eq!(
             json(RuntimeFormat::Truncated(Truncated)),
-            serde_json::to_string(&euro.view(Truncated)).unwrap()
+            serde_json::to_string(&amount.view(Truncated)).unwrap()
         );
     }
 
@@ -106,7 +102,7 @@ use domain_value_rust::{
     euro::Euro,
     format::{
         Canonical, Decode, Encode, View, Viewable,
-        euro::{Decimal, Error, RuntimeFormat, Truncated, WholeEuros},
+        euro::{self, Decimal, Error, RuntimeFormat, Truncated, WholeEuros},
         iban::Print,
     },
     iban::{self, Iban},
@@ -158,18 +154,14 @@ fn decimal_decode_normalizes_the_input() {
 
 #[test]
 fn format_writes_the_text_of_its_variant() {
-    let Ok(euro) = Euro::new(125_050);
+    let Ok(amount) = Euro::new(125_050);
     assert_eq!(
-        euro.view(RuntimeFormat::Canonical(Canonical)).to_string(),
-        euro.view(Canonical).to_string()
+        amount.view(RuntimeFormat::Print(euro::Print)).to_string(),
+        amount.view(euro::Print).to_string()
     );
     assert_eq!(
-        euro.view(RuntimeFormat::Decimal(Decimal)).to_string(),
-        euro.view(Decimal).to_string()
-    );
-    assert_eq!(
-        euro.view(RuntimeFormat::Truncated(Truncated)).to_string(),
-        euro.view(Truncated).to_string()
+        amount.view(RuntimeFormat::Truncated(Truncated)).to_string(),
+        amount.view(Truncated).to_string()
     );
 }
 
