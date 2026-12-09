@@ -9,7 +9,7 @@ version: 1
 
 # Domains
 
-1. Put each domain type that more than one member of the workspace uses into the member crate `domains` in a directory `domains`. Create this crate only when a second member needs a domain type.
+1. Put each domain type that more than one member of the workspace uses into the member crate `domains` in the directory `domains/`. Create this crate only when a second member needs a domain type.
 2. Put each domain type that only one member uses into a private module `domains` (`mod domains;`) of that member, for example a DTO for sqlx.
 3. The layer holds only types and formats, for example domain values, their formats, domain structs and enums, DTOs and format adapters. Put domain logic into other modules.
 4. The layer sits at the bottom of the dependency graph. The crate `domains` uses no other crate of the workspace, and a module `domains` uses no other module of its crate. Because of this place, keep the dependencies of the crate `domains` as light as possible.
