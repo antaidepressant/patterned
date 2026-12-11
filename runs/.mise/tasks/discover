@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+#MISE description="A live session of the interactive generation gen0 on one model, e.g. `mise run discover claude-opus-5-5`; new items go into the library"
+#MISE raw=true
+#USAGE arg "<model>" help="Model as the claude binary takes it, e.g. claude-opus-5-5"
+#
+# gen0/PROMPT.md is the fixed prompt of the current challenge, and
+# gen0/patterned.toml the selection that gen0 builds for the next generation.
+# A session lives in gen0/<model without "claude-">-xhigh/run<N>/, and its
+# transcript in run<N>.jsonl next to it, the transcripts of its subagents in
+# run<N>.subagents/. The run links the skill and the
+# selection, so the session writes into the library and into gen0/patterned.toml.
+# It copies the rule of the skill. gen0/CLAUDE.md holds the rules of gen0.
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/../common.sh"
+
+gen=gen0
+model="$usage_model"
+prompt="$runs/$gen/PROMPT.md"
+test -f "$prompt" || { echo "missing: $prompt" >&2; exit 1; }
+for f in "$prompt" "$runs/$gen/patterned.toml"; do
+  if [ -L "$f" ]; then echo "a link: $f" >&2; exit 1; fi
+done
+models="$(model_dir "$gen" "$model")"
+dir="$models/run$(next_run "$models")"
+
+# Claude Code keeps the transcript in ~/.claude/projects/<slug>/; the profile grants
+# only the folders of gen0 there, and nono grants only folders that exist.
+slug="$(printf %s "$dir" | tr -c '[:alnum:]' -)"
+mkdir -p "$models" "$repo/target" "$HOME/.claude/projects/$slug"
+mkdir "$dir"
+mkdir -p "$dir/.claude/skills"
+ln -s ../../../../../../.claude/skills/patterned "$dir/.claude/skills/patterned"
+test -f "$runs/$gen/patterned.toml" || echo 'choices = []' > "$runs/$gen/patterned.toml"  # A link to a missing file is not writable.
+ln -s ../../patterned.toml "$dir/patterned.toml"
+copy_rule "$dir"
+
+id="$(uuidgen | tr 'A-Z' 'a-z')"
+status=0
+# --add-dir: Claude Code resolves the links, and it denies writes outside the run folder.
+in_sandbox "$dir" "$runs/claude-gen0-profile.json" claude "$(cat "$prompt")" --model "$model" --session-id "$id" "${claude_flags[@]}" \
+  --add-dir "$repo/.claude/skills/patterned" --add-dir "$runs/$gen" || status=$?
+# The session can write gen0/ and its transcript folder: copy no link, and into no link.
+src="$HOME/.claude/projects/$slug"
+rm -rf "$dir.jsonl" "$dir.subagents"
+if [ -f "$src/$id.jsonl" ] && [ ! -L "$src/$id.jsonl" ]; then
+  cp "$src/$id.jsonl" "$dir.jsonl"
+else
+  echo "no transcript: $src/$id.jsonl" >&2
+fi
+if [ -d "$src/$id/subagents" ] && [ ! -L "$src/$id" ] && [ ! -L "$src/$id/subagents" ]; then
+  cp -R "$src/$id/subagents" "$dir.subagents"  # cp -R copies a link inside as a link.
+fi
+exit "$status"

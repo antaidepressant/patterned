@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "name": "patterned-gen0",
+    "description": "Isolates an interactive session of gen0 in runs/gen0/<model>/run<N>/: the profile of genN, plus the repository, the library, gen0, target/ and the transcripts of gen0"
+  },
+  "extends": "default",
+  "workdir": {
+    "access": "readwrite"
+  },
+  "environment": {
+    "allow_vars": [
+      "HOME",
+      "LANG",
+      "LC_*",
+      "LOGNAME",
+      "PATH",
+      "RUSTUP_TOOLCHAIN",
+      "SHELL",
+      "TERM",
+      "USER",
+      "__CF_USER_TEXT_ENCODING"
+    ],
+    "set_vars": {
+      "CARGO_HOME": "$WORKDIR.sandbox/cargo",
+      "CLAUDE_CODE_TMPDIR": "$WORKDIR.sandbox/tmp",
+      "TMPDIR": "$WORKDIR.sandbox/tmp"
+    }
+  },
+  "network": {
+    "allow_domain": [
+      "api.anthropic.com",
+      "crates.io",
+      "index.crates.io",
+      "platform.claude.com",
+      "static.crates.io"
+    ]
+  },
+  "filesystem": {
+    "allow": [
+      "$WORKDIR",
+      "$WORKDIR.sandbox",
+      "$WORKDIR/../..",
+      "$WORKDIR/../../../../.claude/skills/patterned",
+      "$WORKDIR/../../../../target",
+      "$HOME/.claude/projects/*-runs-gen0-*"
+    ],
+    "read": [
+      "$WORKDIR/../../../..",
+      "$HOME/.cargo/bin",
+      "$HOME/.local/share/claude",
+      "$HOME/.rustup",
+      "$HOME/Library/Keychains"
+    ],
+    "bypass_protection": [
+      "$HOME/Library/Keychains"
+    ],
+    "deny": [
+      "$WORKDIR/../../../../.claude/rules",
+      "$WORKDIR/../../../../.git",
+      "$WORKDIR/../../../../CLAUDE.md",
+      "$WORKDIR/../../../../runs/CLAUDE.md",
+      "$WORKDIR/../../../../runs/gen1*",
+      "$WORKDIR/../../../../runs/gen2*",
+      "$WORKDIR/../../../../runs/gen3*",
+      "$WORKDIR/../../../../runs/gen4*",
+      "$WORKDIR/../../../../runs/gen5*",
+      "$WORKDIR/../../../../runs/gen6*",
+      "$WORKDIR/../../../../runs/gen7*",
+      "$WORKDIR/../../../../runs/gen8*",
+      "$WORKDIR/../../../../runs/gen9*",
+      "/private/tmp/cc-socks",
+      "/private/tmp/claude-*"
+    ],
+    "suppress_save_prompt": [
+      "/"
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "name": "patterned-genN",
+    "description": "Isolates a headless run of a generation: an allow list on the default profile of nono"
+  },
+  "extends": "default",
+  "workdir": {
+    "access": "readwrite"
+  },
+  "environment": {
+    "allow_vars": [
+      "HOME",
+      "LANG",
+      "LC_*",
+      "LOGNAME",
+      "PATH",
+      "RUSTUP_TOOLCHAIN",
+      "SHELL",
+      "TERM",
+      "USER",
+      "__CF_USER_TEXT_ENCODING"
+    ],
+    "set_vars": {
+      "CARGO_HOME": "$WORKDIR.sandbox/cargo",
+      "CLAUDE_CODE_TMPDIR": "$WORKDIR.sandbox/tmp",
+      "TMPDIR": "$WORKDIR.sandbox/tmp"
+    }
+  },
+  "network": {
+    "allow_domain": [
+      "api.anthropic.com",
+      "crates.io",
+      "index.crates.io",
+      "platform.claude.com",
+      "static.crates.io"
+    ]
+  },
+  "filesystem": {
+    "allow": [
+      "$WORKDIR",
+      "$WORKDIR.sandbox"
+    ],
+    "read": [
+      "$HOME/.cargo/bin",
+      "$HOME/.local/share/claude",
+      "$HOME/.rustup",
+      "$HOME/Library/Keychains"
+    ],
+    "bypass_protection": [
+      "$HOME/Library/Keychains"
+    ],
+    "deny": [
+      "/private/tmp/cc-socks",
+      "/private/tmp/claude-*"
+    ],
+    "suppress_save_prompt": [
+      "/"
+    ]
+  }
+}

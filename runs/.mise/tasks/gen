@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+#MISE description="One headless run of a generation on one model, e.g. `mise run gen 2 claude-opus-5-5`"
+#USAGE arg "<gen>" help="Number of the generation below runs/, e.g. 2 for gen2; not 0 (see `mise run discover`)"
+#USAGE arg "<model>" help="Model as the claude binary takes it, e.g. claude-opus-5-5"
+#
+# Layout: gen<N>/PROMPT.md is the prompt of a generation, and gen<N>/patterned.toml
+# its selection. A run lives in gen<N>/<model without "claude-">-xhigh/run<M>/,
+# and its transcript in run<M>.jsonl next to it. The task takes the next free M
+# of the model. A generation without patterned.toml is a baseline: its runs get
+# no skill, no rule and no selection. Each run of another generation gets a copy
+# of the working-tree state of the skill, the rule and the selection, so the run
+# folder records what the run saw, without build output (target/). domains.txt
+# lists the domains that the run can reach in addition to the profile.
+# claude-genN-profile.json isolates the run.
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/../common.sh"
+
+gen="gen$usage_gen"
+model="$usage_model"
+budget=20
+limit=3600  # Seconds of a run; a run of gen1 took 3 minutes, a run with the skill about 8.
+prompt="$runs/$gen/PROMPT.md"
+
+case "$usage_gen" in *[!0-9]* | '') echo "not a number: $usage_gen" >&2; exit 1 ;; esac
+[ "$gen" != gen0 ] || { echo "gen0 is interactive: mise run discover <model>" >&2; exit 1; }
+test -f "$prompt" || { echo "missing: $prompt" >&2; exit 1; }
+models="$(model_dir "$gen" "$model")"
+dir="$models/run$(next_run "$models")"
+
+mkdir -p "$models"
+mkdir "$dir"  # Fails when a parallel run of the same model took the same number.
+if [ -f "$runs/$gen/patterned.toml" ]; then
+  mkdir -p "$dir/.claude/skills"
+  rsync -a --exclude target/ "$repo/.claude/skills/patterned" "$dir/.claude/skills/"
+  copy_rule "$dir"
+  cp "$runs/$gen/patterned.toml" "$dir/"
+fi
+status=0
+run_limited "$limit" in_sandbox "$dir" "$runs/claude-genN-profile.json" claude -p "$(cat "$prompt")" --model "$model" \
+  --no-session-persistence --max-budget-usd "$budget" \
+  --output-format stream-json --verbose "${claude_flags[@]}" \
+  < /dev/null > "$dir.jsonl" || status=$?
+jq -R -c --arg model "$model" 'fromjson? | select(.type == "result") | {model: $model, subtype, num_turns, total_cost_usd, permission_denials}' "$dir.jsonl"
+if run_limited 600 in_sandbox "$dir" "$runs/claude-genN-profile.json" cargo check --all-targets --quiet; then
+  echo "cargo check: ok"
+else
+  echo "cargo check: failed" >&2
+  status=1
+fi
+exit "$status"

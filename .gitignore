@@ -1,0 +1,5 @@
+target/
+runs/gen*/*/run*/target
+runs/gen0/*
+!runs/gen0/CLAUDE.md
+runs/gen*/*/run*.sandbox/

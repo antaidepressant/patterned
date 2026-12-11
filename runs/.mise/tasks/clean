@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+#MISE description="Deletes the sessions of gen0 (run folders and transcripts); keeps PROMPT.md, patterned.toml and the library"
+#
+# The library lives in .claude/skills/patterned/ of this repository, and the
+# selection in gen0/patterned.toml: clean does not touch them. A run folder
+# holds only links to them, and rm deletes a link, not its target.
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/../common.sh"
+
+gen0="$runs/gen0"
+test -d "$gen0" || exit 0
+
+for d in "$gen0"/*-"$effort"/; do
+  d="${d%/}"
+  # A session can plant a link here; rm -rf "<link>/" would delete its target.
+  if [ -L "$d" ]; then
+    rm "$d"
+    echo "deleted link: ${d#"$runs"/}"
+    continue
+  fi
+  rm -rf "$d"
+  echo "deleted: ${d#"$runs"/}"
+done

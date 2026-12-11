@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+#MISE description="Starts the next generation with the prompt and the selection of gen0"
+#
+# Copies gen0/PROMPT.md, gen0/patterned.toml and, if it exists, gen0/domains.txt
+# into a new gen<N>, with N one
+# above the highest generation. `mise run gen <N> <model>` then starts a run on one model.
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/../common.sh"
+
+for f in PROMPT.md patterned.toml; do
+  test -f "$runs/gen0/$f" || { echo "missing: $runs/gen0/$f" >&2; exit 1; }
+done
+# A session of gen0 can write gen0/: copy no link.
+for f in PROMPT.md patterned.toml domains.txt; do
+  if [ -L "$runs/gen0/$f" ]; then echo "a link: $runs/gen0/$f" >&2; exit 1; fi
+done
+n=0
+for d in "$runs"/gen*/; do
+  m="${d%/}"
+  m="${m##*/gen}"
+  case "$m" in *[!0-9]* | '') continue ;; esac
+  if [ "$m" -ge "$n" ]; then n=$((m + 1)); fi
+done
+mkdir "$runs/gen$n"
+cp "$runs/gen0/PROMPT.md" "$runs/gen0/patterned.toml" "$runs/gen$n/"
+if [ -f "$runs/gen0/domains.txt" ]; then cp "$runs/gen0/domains.txt" "$runs/gen$n/"; fi
+echo "created gen$n; start a run with: mise run gen $n <model>"
