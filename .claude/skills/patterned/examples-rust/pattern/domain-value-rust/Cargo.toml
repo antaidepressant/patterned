@@ -4,14 +4,14 @@ edition.workspace = true
 publish.workspace = true
 
 [dependencies]
-serde = { version = "1", features = ["derive"], optional = true }
-serde_with = { version = "3", optional = true }
+serde = { version = "1.0.157", features = ["derive"], optional = true }
+serde_with = { version = "3.0", optional = true }
 
 [dev-dependencies]
 # HINT: only the validator test of `hint-serde` uses it; an application has no such dependency
-serde_json = "1"
+serde_json = { workspace = true }
 # HINT: only the validator test uses it; an application has no such dependency
-static_assertions = "1"
+static_assertions = { workspace = true }
 
 [features]
 # HINT: adds the serde adapter `Serde<F>`, the serde output of `View` and the example API

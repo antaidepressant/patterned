@@ -1,0 +1,6 @@
+choices = [
+  "a-levels",
+  "declaration-order-rust",
+  "dependency-declarations-rust",
+  "mod-files/self-named-rust",
+]
