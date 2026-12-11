@@ -35,6 +35,14 @@ The order is flexible: step 1 also works after the code is written, for example 
 
 By building applications from well-thought-out, contextualized, documented and reusable items (choices, patterns and layers), this experiment aims to bring back control to humans in the loop.
 
+## Status
+
+This is still an experiment. My success condition is that this will work like a fuzzy application framework. Less strict (bad) but a lot easier to develop in the sense of less abstract, less difficult to reconcile various parts of it (good).
+
+If everything goes right applications built this way are built on top of well-thought-out abstractions (playing to the strength of the respective ecosystem) and are (therefore - which is another speculation) easier to review.
+
+Relatively large parts of the item details (but not the examples themselves) are A2. I want to keep it like that until the experiment actually works (or not). If it works I think it's worthwhile to move all item details to A1 with heavy agent review input.
+
 ## Directory structure
 
 Items are bundled with the cli crate, which shares a workspace with the formatting crate. `patterned sync` copies the skill, including the whole library and the examples, into the `.claude/skills/patterned/*` folder and synthetically builds one rules file per topic, `.claude/rules/patterned/$topic.md`.
@@ -49,7 +57,7 @@ In detail, the directory structure looks like this:
 4. `skills/patterned/library/patterns/$name-$ecosystem.md`
 5. `skills/patterned/library/layers/$name-$ecosystem.md`
 
-The examples contain _testable_ examples. The `example` key of an item states their purpose: `testing` examples demonstrate that the item works, and `style-transfer` examples also serve as templates when an agent applies the item. They are grouped by ecosystem (e.g. `rust` or `any`) in order to facilitate workspace style dependency management (e.g. using `cargo`) which helps reduce compile times and disk usage.
+The examples contain _executable_ examples. The `example` key of an item states their purpose: `testing` examples demonstrate that the item works, and `style-transfer` examples also serve as templates when an agent applies the item. They are grouped by ecosystem (e.g. `rust` or `any`) in order to facilitate workspace style dependency management (e.g. using `cargo`) which helps reduce compile times and disk usage.
 
 The library contains items structured by type (choice, pattern or layer). Choices are also structured by topic (e.g. `code-style`), and the name of any item is suffixed by its ecosystem, except for the ecosystem `any` (e.g. `writing-style/ste`). Topics are part of a managed vocabulary list in the formatting crate.
 
