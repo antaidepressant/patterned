@@ -3,6 +3,7 @@ idiomatic_version_file_enable_tools = ["rust"]
 
 [tools]
 "github:taiki-e/cargo-hack" = "0.6"
+taplo = "0.10"
 
 [tasks."examples/rust"]
 description = "Checks the format, clippy and the tests of each Rust example, for each combination of features"

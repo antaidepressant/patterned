@@ -1,0 +1,8 @@
+include = ["**/patterned.toml"]
+exclude = ["runs/gen*/*/run*/**", "target/**"]
+
+[formatting]
+array_auto_collapse = false
+array_auto_expand = true
+column_width = 1
+reorder_arrays = true
