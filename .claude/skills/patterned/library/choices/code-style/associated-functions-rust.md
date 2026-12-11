@@ -9,11 +9,11 @@ version: 1
 
 # Associated functions
 
-1. Put each Rust function into an impl of a type. Put a method into the impl of the type whose state it reads or changes. Put a function without `self` into the impl of the type that it returns, or whose rule it computes. When a trait such as `From`, `TryFrom` or `Display` fits, implement the trait.
+1. Put each Rust function into an impl of a type. Keep the state that a function reads or changes in the fields of a type, and make the function a method of that type, with a receiver such as `&self`. Strongly prefer such a method to a function that gets its state through its arguments. A function without a receiver fits mainly as a constructor: a function that returns `Self`, `Option<Self>` or `Result<Self, _>`. When a trait such as `From`, `TryFrom` or `Display` fits, implement the trait.
 2. Write a free Rust function only where the language or a macro requires one, for example `main`, a `#[test]` function or a `#[proc_macro]` function. A function pointer needs no free function, because a path such as `Money::parse` coerces to a `fn` pointer.
 3. When the arguments of a Rust function form a concept of the domain without a type, create the type, and put the function into its impl. Do not create a type without fields only to hold functions.
 
-A reviewer looks for a free function outside the cases of rule 2, and for an associated function on a type whose state it does not use.
+A reviewer looks for a free function outside the cases of rule 2, for an associated function on a type whose state it does not use, and for a function without a receiver that is no constructor.
 
 ## Rationale
 

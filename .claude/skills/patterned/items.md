@@ -36,7 +36,7 @@ Each item file starts with a YAML frontmatter. Write the keys in alphabetical or
 
 1. **Frontmatter**, as "Frontmatter" above defines.
 2. **Title**, the H1 heading.
-3. **Intro**, the first block after the title: a flat numbered list with the rules of the item, where each item of the list is one paragraph.
+3. **Intro**, the first block after the title: a flat numbered list that starts at 1, with the rules of the item, where each item of the list is one paragraph.
    1. Choice: each item of the list becomes one bullet of the rules in the topic file. A topic file shows the bullets of a choice in one section, under a heading with its title and its id. A bullet can thus refer to the title and to the bullets before it.
    2. Pattern: with `example: style-transfer`, the list holds only the rules that the executable example cannot show, for example a condition or a limit of scope.
    3. Layer: the first item of the list names the place of the layer: a crate or a folder. The other items state the rules of the layer, also the rules for the rest of the application and for its checks.
@@ -69,6 +69,6 @@ Each item file starts with a YAML frontmatter. Write the keys in alphabetical or
 
 1. Write only what adds value beyond the knowledge of the model.
 2. State the target behavior. A ban is valid only as a hard guardrail, and then it comes together with the target behavior.
-3. Each link is an absolute URL, because the generator moves the texts to other folders.
-4. An HTML comment is for humans, and the generated files do not contain it.
+3. Each link is an absolute URL that starts with `https://`, because the generator moves the texts to other folders.
+4. An HTML comment is for humans, and the generated files do not contain it. An item file holds no other raw HTML.
 5. If code can show a specific assertion about an item, the validator test tests it. A comment in the test states the assertion, in place of a text in the rationale.

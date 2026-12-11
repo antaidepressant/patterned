@@ -18,7 +18,7 @@ A reviewer checks that each text uses simple expressions and familiar words.
 
 In each project, each term names one concept, so a reviewer can search for a term and find each place that uses it. A sentence in the active voice names the actor, and a short sentence has one reading for each reader, also for an agent.
 
-Quantity and complexity are major obstacles to a review in depth. Only a text that a human wrote with great care, at [A0 or A1](http://a-levels.antaidepressant.com/), can be complex. Each other text must be as simple as possible.
+Quantity and complexity are major obstacles to a review in depth. Only a text that a human wrote with great care, at [A0 or A1](https://a-levels.antaidepressant.com/), can be complex. Each other text must be as simple as possible.
 
 ## Misapplications
 
