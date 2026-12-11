@@ -1,0 +1,19 @@
+[package]
+name = "confidential-value-rust"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+subtle = { version = "2", optional = true }
+zeroize = { version = "1.5.3", features = ["derive"] }
+
+[dev-dependencies]
+# HINT: only the validator test uses it; an application has no such dependency
+static_assertions = "1"
+
+[features]
+# HINT: adds equality in constant time for a secret
+hint-subtle = ["dep:subtle"]
+
+[lints]
+workspace = true

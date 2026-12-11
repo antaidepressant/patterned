@@ -1,0 +1,4 @@
+[bans]
+deny = [
+  { crate = "ureq", wrappers = ["clients-http"] },
+]

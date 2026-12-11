@@ -1,0 +1,33 @@
+# REVIEW 2: the lists below hold each way to build a bare client of `ureq`.
+disallowed-methods = [
+  { path = "ureq::Agent::new_with_config", reason = "the clients layer builds each client" },
+  { path = "ureq::Agent::new_with_defaults", reason = "the clients layer builds each client" },
+  { path = "ureq::Agent::with_parts", reason = "the clients layer builds each client" },
+  { path = "ureq::RequestExt::with_default_agent", reason = "the clients layer builds each client" },
+  { path = "ureq::agent", reason = "the clients layer builds each client" },
+  { path = "ureq::connect", reason = "the clients layer builds each client" },
+  { path = "ureq::delete", reason = "the clients layer builds each client" },
+  { path = "ureq::get", reason = "the clients layer builds each client" },
+  { path = "ureq::head", reason = "the clients layer builds each client" },
+  { path = "ureq::options", reason = "the clients layer builds each client" },
+  { path = "ureq::patch", reason = "the clients layer builds each client" },
+  { path = "ureq::post", reason = "the clients layer builds each client" },
+  { path = "ureq::put", reason = "the clients layer builds each client" },
+  { path = "ureq::run", reason = "the clients layer builds each client" },
+  { path = "ureq::trace", reason = "the clients layer builds each client" },
+]
+disallowed-types = [
+  { path = "ureq::Agent", reason = "the clients layer builds each client" },
+  { path = "ureq::RequestBuilder", reason = "the clients layer builds each client" },
+]
+module-item-order-groupings = [
+  ["modules", ["extern_crate", "mod", "foreign_mod"]],
+  ["use", ["use"]],
+  ["macros", ["macro"]],
+  ["global_asm", ["global_asm"]],
+  ["UPPER_SNAKE_CASE", ["static", "const"]],
+  ["types", ["ty_alias", "enum", "struct", "union", "trait", "trait_alias"]],
+  ["impls", ["impl", "test_binder_constraints"]],
+  ["lower_snake_case", ["fn"]],
+]
+module-items-ordered-within-groupings = ["modules", "use", "macros", "global_asm", "UPPER_SNAKE_CASE", "types", "lower_snake_case"]

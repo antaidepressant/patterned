@@ -1,0 +1,20 @@
+choices = [
+  "a-levels",
+  "associated-functions-rust",
+  "compact-files-rust",
+  "declaration-order-rust",
+  "dependency-declarations-rust",
+  "mod-files/self-named-rust",
+  "terse-docs-rust",
+  "verbatim-tests-rust",
+  "visibility/pub-crate-rust",
+  "writing-style/ste",
+]
+patterns = [
+  "config-static-rust",
+  "domain-value-rust",
+]
+layers = [
+  "clients-rust",
+  "domains-rust",
+]

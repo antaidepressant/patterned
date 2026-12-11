@@ -1,0 +1,38 @@
+[package]
+name = "exchange-rates"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+clients-http = { path = "clients/http" }
+jiff = { version = "1.0", default-features = false, features = ["std"] }
+serde = { version = "1.0.221", features = ["derive"] }
+# NOTE: `float_roundtrip` makes serde_json parse each rate to the nearest f64, so that the output shows the digits of the API.
+serde_json = { version = "1.0.55", features = ["float_roundtrip"] }
+serde_with = "3.0"
+
+[lints]
+workspace = true
+
+[workspace]
+members = ["clients/http"]
+resolver = "3"
+
+[workspace.lints.clippy]
+arbitrary_source_item_ordering = "deny"
+disallowed_methods = "deny"
+disallowed_types = "deny"
+items_after_test_module = "deny"
+mod_module_files = "deny"
+
+[workspace.lints.rust]
+unreachable_pub = "deny"
+
+[workspace.lints.rustdoc]
+broken_intra_doc_links = "deny"
+private_intra_doc_links = "deny"
+
+[workspace.package]
+edition = "2024"
+publish = false

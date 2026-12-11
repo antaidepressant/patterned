@@ -1,0 +1,22 @@
+# REVIEW 6: These two lists hold each way to build a bare client of reqwest 0.13 without its feature `blocking`.
+disallowed-methods = [
+  { path = "reqwest::Client::builder", reason = "the clients layer builds each client" },
+  { path = "reqwest::Client::new", reason = "the clients layer builds each client" },
+  { path = "reqwest::ClientBuilder::new", reason = "the clients layer builds each client" },
+  { path = "reqwest::get", reason = "the clients layer builds each client" },
+]
+disallowed-types = [
+  { path = "reqwest::Client", reason = "the clients layer builds each client" },
+  { path = "reqwest::ClientBuilder", reason = "the clients layer builds each client" },
+]
+module-item-order-groupings = [
+  ["modules", ["extern_crate", "mod", "foreign_mod"]],
+  ["use", ["use"]],
+  ["macros", ["macro"]],
+  ["global_asm", ["global_asm"]],
+  ["UPPER_SNAKE_CASE", ["static", "const"]],
+  ["types", ["ty_alias", "enum", "struct", "union", "trait", "trait_alias"]],
+  ["impls", ["impl", "test_binder_constraints"]],
+  ["lower_snake_case", ["fn"]],
+]
+module-items-ordered-within-groupings = ["modules", "use", "macros", "global_asm", "UPPER_SNAKE_CASE", "types", "lower_snake_case"]

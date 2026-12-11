@@ -1,0 +1,11 @@
+[package]
+name = "clients-http"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+# REVIEW 1: The transport crate is ureq with the features `rustls` (with aws-lc-rs and the webpki roots) and `gzip`.
+ureq = { version = "3.0", default-features = false, features = ["gzip", "rustls"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,4 @@
+[bans]
+deny = [
+  { crate = "reqwest", wrappers = ["clients-http"] },
+]
