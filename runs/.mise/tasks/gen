@@ -8,9 +8,10 @@
 # and its transcript in run<M>.jsonl next to it. The task takes the next free M
 # of the model. A generation without patterned.toml is a baseline: its runs get
 # no skill, no rule and no selection. Each run of another generation gets a copy
-# of the working-tree state of the skill, the rule and the selection, so the run
-# folder records what the run saw, without build output (target/). domains.txt
-# lists the domains that the run can reach in addition to the profile.
+# of the working-tree state of the skill (without the selection of its examples),
+# the rule and the selection, so the run folder records what the run saw,
+# without build output (target/). domains.txt lists the domains that the run
+# can reach in addition to the profile.
 # claude-genN-profile.json isolates the run.
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/../common.sh"
@@ -31,7 +32,9 @@ mkdir -p "$models"
 mkdir "$dir"  # Fails when a parallel run of the same model took the same number.
 if [ -f "$runs/$gen/patterned.toml" ]; then
   mkdir -p "$dir/.claude/skills"
-  rsync -a --exclude target/ "$repo/.claude/skills/patterned" "$dir/.claude/skills/"
+  # The selection of the examples is not the selection of the run.
+  rsync -a --exclude target/ --exclude /patterned/examples-rust/patterned.toml \
+    "$repo/.claude/skills/patterned" "$dir/.claude/skills/"
   copy_rule "$dir"
   cp "$runs/$gen/patterned.toml" "$dir/"
 fi
