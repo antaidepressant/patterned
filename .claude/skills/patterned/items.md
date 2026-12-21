@@ -25,7 +25,7 @@ Each item file starts with a YAML frontmatter. Write the keys in alphabetical or
 1. `authors`, a list of strings. Each string names one author in any form, the original author first. For a new item, take the first entry from `git config user.name`. For a change, add the current user at the end if the list does not hold that user.
 2. `checked-by`, a list of strings. The commands or lint names that fail on a violation, for example `cargo deny check bans`. An item that only review enforces has no `checked-by`. [checks.md](checks.md) lists the candidates.
 3. `contexts`, a list of strings. The domains where the item was initially applied to, as lowercase kebab-case keywords, for example `fintech`. Propose the domain of the current project, and let the user confirm it.
-4. `description`, a string. One or two sentences: what the item does, then optionally when to choose it. Add the "when" only for a condition that an agent can check in the project, for example "Choose it when a Rust project has many tests, or slow or flaky ones." For an item that fits each project of its ecosystem, state the benefit instead: "…, so that <benefit>."
+4. `description`, a string: one paragraph of Markdown. One or two sentences: what the item does, then optionally when to choose it. Add the "when" only for a condition that an agent can check in the project, for example "Choose it when a Rust project has many tests, or slow or flaky ones." For an item that fits each project of its ecosystem, state the benefit instead: "…, so that <benefit>."
 5. `ecosystem`, one of `rust` or `any`. The technical context of the item: a language and its tools. Use `any` only when the item holds in each ecosystem, for example a style of writing.
 6. `example`, one of `testing` or `style-transfer`. Set it only when the item has an executable example, as [examples.md](examples.md) defines. The value states the purpose of the executable example:
    1. `testing`: the executable example shows that the item works, also with later releases of its tools, for example that each check of `checked-by` finds a violation.
@@ -70,5 +70,5 @@ Each item file starts with a YAML frontmatter. Write the keys in alphabetical or
 1. Write only what adds value beyond the knowledge of the model.
 2. State the target behavior. A ban is valid only as a hard guardrail, and then it comes together with the target behavior.
 3. Each link is an absolute URL that starts with `https://`, because the generator moves the texts to other folders.
-4. An HTML comment is for humans, and the generated files do not contain it. An item file holds no other raw HTML.
+4. An HTML comment is for humans, and the generated files do not contain it. Put each comment on a line of its own, or after the text of a line. Two blocks must stay apart also without their comments. An item file holds no other raw HTML.
 5. If code can show a specific assertion about an item, the validator test tests it. A comment in the test states the assertion, in place of a text in the rationale.

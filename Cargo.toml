@@ -1,0 +1,26 @@
+[workspace]
+exclude = ["runs"]
+members = ["cli", "format"]
+resolver = "3"
+
+[workspace.dependencies]
+semver = "1.0"
+serde-saphyr = "3.0"
+strum = "0.28"
+thiserror = "2.0"
+walkdir = "3.0"
+
+[workspace.package]
+edition = "2024"
+
+[workspace.lints.clippy]
+arbitrary_source_item_ordering = "deny"
+items_after_test_module = "deny"
+mod_module_files = "deny"
+
+[workspace.lints.rust]
+unreachable_pub = "deny"
+
+[workspace.lints.rustdoc]
+broken_intra_doc_links = "deny"
+private_intra_doc_links = "deny"

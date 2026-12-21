@@ -15,3 +15,13 @@ run = [
   "cargo hack --workspace --feature-powerset clippy --all-targets -- -D warnings",
   "cargo hack --workspace --feature-powerset test --quiet",
 ]
+
+[tasks.workspace]
+description = "Checks the format, clippy, the tests and the docs of the workspace at the root"
+output = "summary"
+run = [
+  "cargo fmt --all --check",
+  "cargo clippy --workspace --all-targets -- -D warnings",
+  "cargo test --workspace --quiet",
+  "cargo doc --workspace --no-deps --document-private-items",
+]
