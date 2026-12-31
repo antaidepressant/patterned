@@ -12,7 +12,7 @@ locked = "{% if env.CI %}--locked{% endif %}"
 
 [tasks.check]
 description = "Checks the format, the lints and the docs of each part"
-depends = ["check/examples/rust", "check/toml", "check/workflows", "check/workspace"]
+depends = ["check/examples/rust", "check/runs", "check/toml", "check/workflows", "check/workspace"]
 
 [tasks."check/examples/rust"]
 description = "Checks the format and clippy of each Rust example, for each combination of features"
@@ -23,6 +23,11 @@ run = [
   "cargo fmt --all --check",
   "cargo hack --workspace --feature-powerset clippy --all-targets {{ vars.locked }} -- -D warnings",
 ]
+
+[tasks."check/runs"]
+description = "Checks the format and clippy of each run, in the sandbox of the run (in CI without it)"
+output = "summary"
+run = "runs/.mise/each-run.sh check"
 
 [tasks."check/toml"]
 description = "Checks the format of each TOML file that taplo.toml includes"
@@ -46,9 +51,30 @@ run = [
   "cargo doc --workspace --no-deps --document-private-items {{ vars.locked }}",
 ]
 
+# In runs/, the file task clean replaces this task, and deletes the sessions of gen0.
+[tasks.clean]
+description = "Deletes the Cargo target folder of each part; a build that runs at the same time fails"
+depends = ["clean/examples/rust", "clean/runs", "clean/workspace"]
+
+[tasks."clean/examples/rust"]
+description = "Deletes the target folder of the Rust examples"
+dir = ".claude/skills/patterned/examples-rust"
+output = "summary"
+run = "cargo clean"
+
+[tasks."clean/runs"]
+description = "Deletes the target folder of each run, in the sandbox of the run (in CI without it)"
+output = "summary"
+run = "runs/.mise/each-run.sh clean"
+
+[tasks."clean/workspace"]
+description = "Deletes the target folder of the workspace at the root"
+output = "summary"
+run = "cargo clean"
+
 [tasks.test]
 description = "Runs the tests of each part"
-depends = ["test/examples/rust", "test/workspace"]
+depends = ["test/examples/rust", "test/runs", "test/workspace"]
 
 [tasks."test/examples/rust"]
 description = "Runs the tests of each Rust example, for each combination of features"
@@ -56,6 +82,11 @@ dir = ".claude/skills/patterned/examples-rust"
 lock = true
 output = "summary"
 run = "cargo hack --workspace --feature-powerset test {{ vars.locked }} --quiet"
+
+[tasks."test/runs"]
+description = "Runs the tests of each run, in the sandbox of the run (in CI without it)"
+output = "summary"
+run = "runs/.mise/each-run.sh test"
 
 [tasks."test/workspace"]
 description = "Runs the tests of the workspace at the root"

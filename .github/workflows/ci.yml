@@ -21,23 +21,35 @@ jobs:
       matrix:
         task:
           - check/examples/rust
+          - check/runs
           - check/toml
           - check/workspace
           - test/examples/rust
+          - test/runs
           - test/workspace
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+      - id: workspaces
+        run: |
+          {
+            echo "list<<EOF"
+            case "$TASK" in
+              */runs) dirname runs/gen[1-9]*/*/run*/Cargo.toml ;;
+              *) printf '%s\n' . .claude/skills/patterned/examples-rust ;;
+            esac
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
+        env:
+          TASK: ${{ matrix.task }}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         if: matrix.task != 'check/toml'
         with:
           key: ${{ matrix.task }}
           save-if: ${{ github.ref == 'refs/heads/main' }}
-          workspaces: |
-            .
-            .claude/skills/patterned/examples-rust
+          workspaces: ${{ steps.workspaces.outputs.list }}
       - run: mise run "$TASK"
         env:
           TASK: ${{ matrix.task }}
