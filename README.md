@@ -1,5 +1,7 @@
 # patterned ([A1](https://a-levels.antaidepressant.com/))
 
+<img align="right" src="https://raw.githubusercontent.com/antaidepressant/patterned/main/.github/patterned-crab-512.png" alt="A crab in a knitted sweater with a repeating pattern" width="256">
+
 [![ci](https://github.com/antaidepressant/patterned/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/antaidepressant/patterned/actions/workflows/ci.yml?query=branch%3Amain)
 
 This is an _experimental_ software factory setup.
