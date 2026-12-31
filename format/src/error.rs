@@ -8,6 +8,7 @@ use crate::topic::Topic;
 
 /// An error of the library, of the config file or of the lock file.
 #[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
 pub enum Error {
     /// The text of `patterned.toml` breaks its format.
     #[error("{file}: {0}", file = Config::FILE)]

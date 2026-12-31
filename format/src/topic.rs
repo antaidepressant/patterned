@@ -2,6 +2,7 @@ use strum::{EnumIter, IntoEnumIterator};
 
 /// A topic of the choices. A project gets one topic file for each topic of its choices.
 #[derive(Clone, Copy, Debug, EnumIter, Eq, PartialEq)]
+#[non_exhaustive]
 pub enum Topic {
     CodeStyle,
     Dependencies,

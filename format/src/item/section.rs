@@ -15,6 +15,7 @@ pub(super) enum Presence {
     clippy::arbitrary_source_item_ordering,
     reason = "`EnumIter` and `Ord` follow the order of the reserved sections in an item file"
 )]
+#[non_exhaustive]
 pub enum Section {
     Invariant,
     Review,

@@ -13,6 +13,7 @@ use super::kind::Kind;
 /// The technical context of an item: a language and its tools.
 #[derive(Clone, Copy, Debug, Deserialize, EnumIter, Eq, PartialEq)]
 #[serde(rename_all = "kebab-case")]
+#[non_exhaustive]
 pub enum Ecosystem {
     Any,
     Rust,
@@ -21,6 +22,7 @@ pub enum Ecosystem {
 /// The purpose of the executable example of an item.
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq)]
 #[serde(rename_all = "kebab-case")]
+#[non_exhaustive]
 pub enum Example {
     StyleTransfer,
     Testing,

@@ -3,6 +3,7 @@ name = "patterned-format"
 version.workspace = true
 description = "The file formats of patterned: item files, patterned.toml and patterned.lock"
 edition.workspace = true
+exclude = ["/tests"]
 license.workspace = true
 readme.workspace = true
 repository.workspace = true

@@ -6,6 +6,7 @@ use super::section::Section;
 
 /// A break of the format of an item file.
 #[derive(Debug, Eq, PartialEq, thiserror::Error)]
+#[non_exhaustive]
 pub enum ItemError {
     #[error("an item at version 1 has no `## Changelog`")]
     ChangelogAtVersionOne,
