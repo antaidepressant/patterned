@@ -1,5 +1,7 @@
 # patterned ([A1](https://a-levels.antaidepressant.com/))
 
+[![ci](https://github.com/antaidepressant/patterned/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/antaidepressant/patterned/actions/workflows/ci.yml?query=branch%3Amain)
+
 This is an _experimental_ software factory setup.
 
 Its hypothesis is the following:
