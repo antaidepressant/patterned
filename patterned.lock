@@ -1,0 +1,13 @@
+patterned = "1.0.0"
+
+[choices]
+a-levels = 1
+associated-functions-rust = 1
+compact-files-rust = 1
+declaration-order-rust = 1
+dependency-declarations-rust = 1
+"mod-files/self-named-rust" = 1
+terse-docs-rust = 1
+verbatim-tests-rust = 1
+"visibility/pub-crate-rust" = 1
+"writing-style/ste" = 1

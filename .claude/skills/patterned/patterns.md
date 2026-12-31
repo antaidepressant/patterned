@@ -6,7 +6,7 @@ A pattern is an item, as [items.md](items.md) defines it: types and a filesystem
 
 Structure the code or the plan roughly through patterns and layers. Each part that no pattern or layer covers is a candidate for a new item. Do this at any point of a task: before the code, after the code, or in an existing project.
 
-The point in time is free. The review is fixed: each new or changed pattern goes through "Gate" in [actions.md](actions.md).
+The point in time is free. The review is fixed: each new or changed pattern goes through "Gate" in [SKILL.md](SKILL.md).
 
 ## Path and id
 

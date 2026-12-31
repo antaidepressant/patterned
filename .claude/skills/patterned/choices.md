@@ -9,9 +9,7 @@ A choice records a decision that no item covers yet. Write it at any point of a 
 1. A decision often comes up during the implementation. Mark it with a REVIEW marker, and list it as a candidate at the end of the task.
 2. When the plan already shows the decision, propose the choice before you write the code.
 
-The point in time is free. The review is fixed: each new or changed choice goes through "Gate" in [actions.md](actions.md).
-
-<!-- NOTE: not sure about Gate yet -->
+The point in time is free. The review is fixed: each new or changed choice goes through "Gate" in [SKILL.md](SKILL.md).
 
 ## Path and id
 
