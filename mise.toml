@@ -4,24 +4,60 @@ idiomatic_version_file_enable_tools = ["rust"]
 [tools]
 "github:taiki-e/cargo-hack" = "0.6"
 taplo = "0.10"
+# The version that zizmor-action runs in .github/workflows/zizmor.yml
+zizmor = "1.33.1"
 
-[tasks."examples/rust"]
-description = "Checks the format, clippy and the tests of each Rust example, for each combination of features"
+[vars]
+locked = "{% if env.CI %}--locked{% endif %}"
+
+[tasks.check]
+description = "Checks the format, the lints and the docs of each part"
+depends = ["check/examples/rust", "check/toml", "check/workflows", "check/workspace"]
+
+[tasks."check/examples/rust"]
+description = "Checks the format and clippy of each Rust example, for each combination of features"
 dir = ".claude/skills/patterned/examples-rust"
 lock = true
 output = "summary"
 run = [
   "cargo fmt --all --check",
-  "cargo hack --workspace --feature-powerset clippy --all-targets -- -D warnings",
-  "cargo hack --workspace --feature-powerset test --quiet",
+  "cargo hack --workspace --feature-powerset clippy --all-targets {{ vars.locked }} -- -D warnings",
 ]
 
-[tasks.workspace]
-description = "Checks the format, clippy, the tests and the docs of the workspace at the root"
+[tasks."check/toml"]
+description = "Checks the format of each TOML file that taplo.toml includes"
+output = "summary"
+run = "taplo fmt --check"
+
+[tasks."check/workflows"]
+description = "Audits the GitHub workflows with zizmor, with the online audits when a GitHub token is available"
+output = "summary"
+run = '''
+if token="$(gh auth token 2>/dev/null)"; then export GH_TOKEN="$token"; fi
+zizmor --persona auditor .github
+'''
+
+[tasks."check/workspace"]
+description = "Checks the format, clippy and the docs of the workspace at the root"
 output = "summary"
 run = [
   "cargo fmt --all --check",
-  "cargo clippy --workspace --all-targets -- -D warnings",
-  "cargo test --workspace --quiet",
-  "cargo doc --workspace --no-deps --document-private-items",
+  "cargo clippy --workspace --all-targets {{ vars.locked }} -- -D warnings",
+  "cargo doc --workspace --no-deps --document-private-items {{ vars.locked }}",
 ]
+
+[tasks.test]
+description = "Runs the tests of each part"
+depends = ["test/examples/rust", "test/workspace"]
+
+[tasks."test/examples/rust"]
+description = "Runs the tests of each Rust example, for each combination of features"
+dir = ".claude/skills/patterned/examples-rust"
+lock = true
+output = "summary"
+run = "cargo hack --workspace --feature-powerset test {{ vars.locked }} --quiet"
+
+[tasks."test/workspace"]
+description = "Runs the tests of the workspace at the root"
+output = "summary"
+run = "cargo test --workspace {{ vars.locked }} --quiet"
