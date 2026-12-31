@@ -1,7 +1,11 @@
 [package]
 name = "patterned-format"
-version = "0.1.0"
+version.workspace = true
+description = "The file formats of patterned: item files, patterned.toml and patterned.lock"
 edition.workspace = true
+license.workspace = true
+readme.workspace = true
+repository.workspace = true
 
 [dependencies]
 pulldown-cmark = { version = "0.13", default-features = false }

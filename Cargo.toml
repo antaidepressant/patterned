@@ -12,6 +12,10 @@ walkdir = "3.0"
 
 [workspace.package]
 edition = "2024"
+license = "MIT-0"
+readme = "README.md"
+repository = "https://github.com/antaidepressant/patterned"
+version = "1.0.0"
 
 [workspace.lints.clippy]
 arbitrary_source_item_ordering = "deny"

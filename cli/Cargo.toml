@@ -1,7 +1,29 @@
 [package]
 name = "patterned"
-version = "0.1.0"
+version.workspace = true
+description = "Applies patterned items, the conventions of a project, to the skill and the rules of Claude Code"
 edition.workspace = true
+include = ["/build.rs", "/embedded/**", "/src/**", "/tests/**"]
+license.workspace = true
+readme.workspace = true
+repository.workspace = true
+
+[dependencies]
+clap = { version = "4.0", features = ["derive"] }
+patterned-format = { path = "../format", version = "~1.0" }
+semver.workspace = true
+similar = "3.0"
+strum.workspace = true
+thiserror.workspace = true
+walkdir.workspace = true
+
+[build-dependencies]
+patterned-format = { path = "../format", version = "~1.0" }
+walkdir.workspace = true
+
+[dev-dependencies]
+serde-saphyr = { workspace = true, default-features = false, features = ["deserialize"] }
+tempfile = "3.0"
 
 [lints]
 workspace = true

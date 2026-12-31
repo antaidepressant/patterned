@@ -13,21 +13,13 @@ use super::section::Section;
 
 /// A Markdown document: its frontmatter, its top-level blocks and its HTML comments. The blocks hold no HTML comments.
 pub(super) struct Document<'a> {
-    blocks: Vec<Block<'a>>,
+    pub(super) blocks: Vec<Block<'a>>,
     comments: Comments,
-    frontmatter: Option<&'a str>,
+    pub(super) frontmatter: Option<&'a str>,
     text: &'a str,
 }
 
 impl<'a> Document<'a> {
-    pub(super) fn blocks(&self) -> &[Block<'a>] {
-        &self.blocks
-    }
-
-    pub(super) fn frontmatter(&self) -> Option<&'a str> {
-        self.frontmatter
-    }
-
     pub(super) fn heading_text(&self, block: &Block) -> Result<String, ItemError> {
         let inner = block.inner();
 
@@ -141,8 +133,38 @@ impl<'a> Document<'a> {
         Some(items)
     }
 
+    /// The text of a document that is one paragraph, without HTML comments, or `None` when the document is no such paragraph.
+    pub(super) fn paragraph(&self) -> Option<String> {
+        match self.blocks.as_slice() {
+            [block] if block.is_paragraph() => self.source(&[block]).ok(),
+            _ => None,
+        }
+    }
+
+    /// Parses a text with LF line ends. The frontmatter is the text between a first line `---` and the next line `---`, and the rest is CommonMark.
+    pub(super) fn parse(text: &'a str) -> Result<Self, ItemError> {
+        let mut frontmatter = None;
+        let mut body = text;
+        if let Some(rest) = text.strip_prefix("---\n") {
+            let mut at = 0;
+            for line in rest.split_inclusive('\n') {
+                if line.trim_end() == "---" {
+                    frontmatter = Some(&rest[..at]);
+                    body = &rest[at + line.len()..];
+                    break;
+                }
+                at += line.len();
+            }
+        }
+
+        let mut document = Self::parse_markdown(body)?;
+        document.frontmatter = frontmatter;
+
+        Ok(document)
+    }
+
     /// Parses a CommonMark text with LF line ends and without frontmatter.
-    pub(super) fn markdown(text: &'a str) -> Result<Self, ItemError> {
+    pub(super) fn parse_markdown(text: &'a str) -> Result<Self, ItemError> {
         let mut parser = Parser::new(text).into_offset_iter();
         let mut all = parser.by_ref().collect::<Vec<_>>().into_iter().peekable();
 
@@ -214,36 +236,6 @@ impl<'a> Document<'a> {
         })
     }
 
-    /// The text of a document that is one paragraph, without HTML comments, or `None` when the document is no such paragraph.
-    pub(super) fn paragraph(&self) -> Option<String> {
-        match self.blocks.as_slice() {
-            [block] if block.is_paragraph() => self.source(&[block]).ok(),
-            _ => None,
-        }
-    }
-
-    /// Parses a text with LF line ends. The frontmatter is the text between a first line `---` and the next line `---`, and the rest is CommonMark.
-    pub(super) fn parse(text: &'a str) -> Result<Self, ItemError> {
-        let mut frontmatter = None;
-        let mut body = text;
-        if let Some(rest) = text.strip_prefix("---\n") {
-            let mut at = 0;
-            for line in rest.split_inclusive('\n') {
-                if line.trim_end() == "---" {
-                    frontmatter = Some(&rest[..at]);
-                    body = &rest[at + line.len()..];
-                    break;
-                }
-                at += line.len();
-            }
-        }
-
-        let mut document = Self::markdown(body)?;
-        document.frontmatter = frontmatter;
-
-        Ok(document)
-    }
-
     pub(super) fn reserved(&self, block: &Block) -> Option<Section> {
         if block.heading() != Some(HeadingLevel::H2) {
             return None;
@@ -271,7 +263,7 @@ impl<'a> Document<'a> {
             }
             source += text.trim_end();
 
-            if Document::markdown(&source)?.blocks.len() != index + 1 {
+            if Document::parse_markdown(&source)?.blocks.len() != index + 1 {
                 return Err(ItemError::MergedBlocks {
                     text: text.trim().lines().next().unwrap_or_default().to_owned(),
                 });

@@ -121,8 +121,7 @@ mod tests {
     fn verbatim_sections_parse() {
         let parse = |kind, text: &str| {
             let document = Document::parse(text).unwrap();
-            Sections::parse(&document, document.blocks(), kind)
-                .and_then(|sections| sections.texts())
+            Sections::parse(&document, &document.blocks, kind).and_then(|sections| sections.texts())
         };
 
         assert_eq!(

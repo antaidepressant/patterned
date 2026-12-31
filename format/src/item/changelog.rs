@@ -7,7 +7,7 @@ use super::error::ItemError;
 
 /// The texts of `## Changelog`, each with its version, in ascending order.
 #[derive(Debug, Default, Eq, PartialEq)]
-pub(super) struct Changelog(Vec<(NonZeroU8, String)>);
+pub(super) struct Changelog(pub(super) Vec<(NonZeroU8, String)>);
 
 impl Changelog {
     /// Reads the blocks of `## Changelog`: an H3 heading with a version before each text. No blocks give no texts.
@@ -67,10 +67,6 @@ impl Changelog {
                 .collect::<Result<_, _>>()?,
         ))
     }
-
-    pub(super) fn texts(&self) -> &[(NonZeroU8, String)] {
-        &self.0
-    }
 }
 
 #[cfg(test)]
@@ -89,7 +85,7 @@ mod tests {
     fn verbatim_changelog_parse() {
         let parse = |text: &str, version| {
             let document = Document::parse(text).unwrap();
-            let blocks: Vec<_> = document.blocks().iter().collect();
+            let blocks: Vec<_> = document.blocks.iter().collect();
             Changelog::parse(&document, &blocks, version)
         };
 

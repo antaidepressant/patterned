@@ -23,6 +23,12 @@ pub struct Lock {
     patterns: BTreeMap<Id, NonZeroU8>,
 }
 
+/// The release of patterned that wrote a lock file. Each release writes the key `patterned`, also when it changes the rest of the format.
+#[derive(Debug, Deserialize, Eq, PartialEq)]
+pub struct LockRelease {
+    pub patterned: Version,
+}
+
 impl Lock {
     /// The name of the lock file.
     pub const FILE: &str = "patterned.lock";
@@ -96,6 +102,25 @@ impl Lock {
             Kind::Layer => &mut self.layers,
             Kind::Pattern => &mut self.patterns,
         }
+    }
+}
+
+impl LockRelease {
+    /// Parses only the key `patterned` of the text of `patterned.lock`.
+    ///
+    /// ```
+    /// use patterned_format::LockRelease;
+    ///
+    /// let release = LockRelease::parse("patterned = \"2.0.0\"\n\n[unknown]\nx = 1\n").unwrap();
+    /// assert_eq!(release.patterned.to_string(), "2.0.0");
+    ///
+    /// assert_eq!(
+    ///     LockRelease::parse("").unwrap_err().to_string(),
+    ///     "patterned.lock: TOML parse error at line 1, column 1\n  |\n1 | \n  | ^\nmissing field `patterned`\n",
+    /// );
+    /// ```
+    pub fn parse(text: &str) -> Result<Self, Error> {
+        toml::from_str(text).map_err(Error::Lock)
     }
 }
 

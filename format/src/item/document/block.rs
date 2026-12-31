@@ -53,7 +53,7 @@ mod tests {
     fn verbatim_block_has_text() {
         let document = Document::parse("Text.\n\n***\n\n### Notes\n").unwrap();
         let has_text: Vec<_> = document
-            .blocks()
+            .blocks
             .iter()
             .map(|block| block.has_text())
             .collect();

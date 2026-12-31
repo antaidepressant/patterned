@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use std::io::ErrorKind::InvalidData;
+use std::io::{self, ErrorKind::InvalidData};
 use std::path::Path;
 use std::{fs, str};
 
@@ -155,10 +155,16 @@ impl Library {
             });
 
         for entry in entries {
-            let entry = entry.map_err(|error| Error::Read {
-                path: error.path().unwrap_or(&folder).to_owned(),
-                error: error.into(),
+            let entry = entry.map_err(|error| {
+                let path = error.path().unwrap_or(&folder).to_owned();
+                // NOTE: The `Display` of a walkdir error leaves out the error of the OS, and `into_io_error` keeps it.
+                let other = io::Error::other(error.to_string());
+                Error::Read {
+                    error: error.into_io_error().unwrap_or(other),
+                    path,
+                }
             })?;
+
             if entry.file_type().is_dir() {
                 continue;
             }
@@ -224,7 +230,7 @@ mod tests {
         "---\ndescription: A choice.\necosystem: rust\nversion: 1\n---\n\n# Title\n\n1. A rule.\n";
 
     impl Library {
-        fn of(paths: &[&str]) -> Self {
+        fn fixture(paths: &[&str]) -> Self {
             let items = paths
                 .iter()
                 .map(|path| Item::parse(Path::new(path), ITEM).unwrap())
@@ -235,7 +241,7 @@ mod tests {
 
     #[test]
     fn verbatim_library_check_ids() {
-        let library = Library::of(&["choices/docs/g/a-rust.md", "choices/docs/b-rust.md"]);
+        let library = Library::fixture(&["choices/docs/g/a-rust.md", "choices/docs/b-rust.md"]);
         let check = |path| {
             let path = Path::new(path);
             library
@@ -257,7 +263,7 @@ mod tests {
     // NOTE: A unit test and not a doctest, against rule 3 of `verbatim-tests-rust`: a doctest cannot build a `Library` without files on disk.
     #[test]
     fn verbatim_library_select() {
-        let library = Library::of(&[
+        let library = Library::fixture(&[
             "choices/code-style/mod-files/mod-rs-rust.md",
             "choices/code-style/mod-files/self-named-rust.md",
             "choices/docs/terse-docs-rust.md",

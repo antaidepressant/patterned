@@ -15,7 +15,6 @@ use std::num::NonZeroU8;
 use std::path::{Path, PathBuf};
 
 use self::body::Body;
-use self::changelog::Changelog;
 use self::document::Document;
 use self::frontmatter::Frontmatter;
 use self::path::ItemPath;
@@ -30,7 +29,8 @@ pub use self::section::Section;
 /// An item file of the library: a choice, a pattern or a layer.
 #[derive(Debug)]
 pub struct Item {
-    changelog: Changelog,
+    /// The changelog texts in ascending order, each with its version.
+    pub changelog: Vec<(NonZeroU8, String)>,
     /// The value of the key `description`.
     pub description: String,
     /// The value of the key `ecosystem`.
@@ -55,11 +55,6 @@ pub struct Item {
 }
 
 impl Item {
-    /// The changelog texts in ascending order, each with its version.
-    pub fn changelog(&self) -> &[(NonZeroU8, String)] {
-        self.changelog.texts()
-    }
-
     /// The folder of the executable example, relative to the skill folder, when the item has the key `example`.
     pub fn example_path(&self) -> Option<PathBuf> {
         let parent = self.topic.map_or(self.kind.name(), Topic::name);
@@ -122,8 +117,8 @@ impl Item {
     ///     Some(r#"Add `mod_module_files = "deny"` to `[lints.clippy]`."#),
     /// );
     /// assert_eq!(item.section(Section::Teardown), None);
-    /// assert_eq!(item.changelog()[0].0.get(), 2);
-    /// assert_eq!(item.changelog()[0].1, "Move each `mod.rs` file.");
+    /// assert_eq!(item.changelog[0].0.get(), 2);
+    /// assert_eq!(item.changelog[0].1, "Move each `mod.rs` file.");
     ///
     /// let description = |description: &str| {
     ///     let text = text.replace("Puts each module into `<name>.rs`.", description);
@@ -158,9 +153,7 @@ impl Item {
 
         let text = text.replace("\r\n", "\n");
         let document = Document::parse(&text)?;
-        let frontmatter = document
-            .frontmatter()
-            .ok_or(ItemError::MissingFrontmatter)?;
+        let frontmatter = document.frontmatter.ok_or(ItemError::MissingFrontmatter)?;
 
         let Frontmatter {
             description,
@@ -170,7 +163,7 @@ impl Item {
             ..
         } = Frontmatter::parse(frontmatter, kind)?;
 
-        let description = Document::markdown(&description)?
+        let description = Document::parse_markdown(&description)?
             .paragraph()
             .ok_or(ItemError::Description)?;
         id.check_suffix(ecosystem)?;
