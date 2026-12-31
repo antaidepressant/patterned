@@ -1,5 +1,9 @@
 target/
-runs/gen*/*/run*/target
+cli/embedded/
 runs/gen0/*
+__pycache__/
 !runs/gen0/CLAUDE.md
+runs/report
+runs/gen*/*/run*.jsonl
+runs/gen*/*/run*/target
 runs/gen*/*/run*.sandbox/
